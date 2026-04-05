@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conscientização: Lixo na Praia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean-deep: #0B1D33;
+    --ocean-mid: #1A3A5C;
+    --ocean-light: #2E6B8A;
+    --sand-warm: #E8D5B7;
+    --sand-light: #F5EDE0;
+    --sand-pale: #FAF6F0;
+    --foam-white: #FFFFFF;
+    --coral: #D4654A;
+    --seagreen: #3A9E7E;
+    --seagreen-light: #E8F5F0;
+    --sky: #87BFDC;
+    --text-primary: #1C1C1C;
+    --text-secondary: #4A4A4A;
+    --text-muted: #7A7A7A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 18px;
+    scroll-padding-top: 80px; /* Adjusts scroll to account for the fixed navbar */
+  }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--text-primary);
+    background: var(--foam-white);
+    line-height: 1.8;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 15px rgba(11,29,51,0.08);
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1.2rem;
+    z-index: 1000;
+    flex-wrap: wrap;
+  }
+
+  .navbar a {
+    text-decoration: none;
+    color: var(--ocean-deep);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+
+  .navbar a:hover {
+    color: var(--coral);
+  }
+
+  /* ── HERO SECTION ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(175deg, var(--ocean-deep) 0%, var(--ocean-mid) 35%, var(--ocean-light) 55%, var(--sky) 70%, var(--sand-warm) 85%, var(--sand-light) 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 2rem 2rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse 120% 40% at 50% 72%, rgba(255,255,255,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 20% at 30% 68%, rgba(255,255,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--foam-white);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .hero h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--sand-warm);
+    letter-spacing: 0.04em;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+  }
+
+  .hero-line {
+    width: 60px;
+    height: 2px;
+    background: var(--sand-warm);
+    opacity: 0.5;
+    margin-bottom: 2rem;
+  }
+
+  .hero-subtitle {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* ── WEBSITE SECTIONS ── */
+  .section {
+    padding: 6rem 2rem;
+  }
+
+  .section.alt-bg {
+    background-color: var(--sand-pale);
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--ocean-deep);
+    line-height: 1.3;
+    margin-bottom: 2rem;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--ocean-light);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+
+  .text-content {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+  }
+
+  /* ── GRID LAYOUTS ── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  /* ── IMAGES ── */
+  .image-wrapper img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(11,29,51,0.15);
+    border: 1px solid rgba(11,29,51,0.05);
+    display: block;
+  }
+
+  .image-caption {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+    font-style: italic;
+    text-align: center;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: linear-gradient(135deg, var(--seagreen-light), rgba(135,191,220,0.1));
+    border-left: 4px solid var(--seagreen);
+    padding: 2rem;
+    border-radius: 0 12px 12px 0;
+    margin: 3rem auto;
+    max-width: 800px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+
+  .highlight-box p {
+    color: var(--ocean-deep);
+    font-weight: 400;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .highlight-box .callout {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--ocean-mid);
+    margin-top: 1rem;
+  }
+
+  /* ── STAT CARDS ── */
+  .stat-card {
+    background: var(--foam-white);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(11,29,51,0.06);
+    border: 1px solid rgba(11,29,51,0.05);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(11,29,51,0.1);
+  }
+
+  .stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 2rem;
+    color: var(--coral);
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-text {
+    font-size: 1rem;
+    color: var(--text-secondary);
+  }
+
+  /* ── IMPACT LIST ── */
+  .impact-item {
+    padding: 1.8rem;
+    background: var(--foam-white);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(11,29,51,0.05);
+    border-top: 4px solid var(--coral);
+    text-align: center;
+  }
+
+  .impact-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ocean-deep);
+    margin-bottom: 1rem;
+  }
+
+  /* ── HEALTH RISKS ── */
+  .risk-card {
+    text-align: center;
+    padding: 2rem;
+    background: var(--foam-white);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(11,29,51,0.05);
+    border-bottom: 4px solid var(--ocean-light);
+  }
+
+  .risk-card .risk-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .risk-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--ocean-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── SOLUTIONS ── */
+  .solutions-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .solutions-box {
+    background: var(--foam-white);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(11,29,51,0.05);
+  }
+
+  .solutions-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ocean-deep);
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .solution-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    background: var(--sand-pale);
+    border-radius: 8px;
+  }
+
+  .solution-check {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  .solution-check.individual { background: var(--seagreen-light); color: var(--seagreen); }
+  .solution-check.collective { background: rgba(135,191,220,0.2); color: var(--ocean-light); }
+
+  /* ── CONCLUSION ── */
+  .conclusion-section {
+    background: linear-gradient(135deg, var(--ocean-deep), var(--ocean-mid));
+    color: var(--foam-white);
+    text-align: center;
+    padding: 6rem 2rem;
+  }
+
+  .conclusion-section .section-title {
+    color: var(--foam-white);
+  }
+
+  .conclusion-section .section-title::after {
+    background: var(--coral);
+  }
+
+  .conclusion-section p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .conclusion-highlight {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.8rem;
+    color: var(--sand-warm);
+    margin-top: 2rem;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--ocean-deep);
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .navbar { gap: 1rem; padding: 1rem; }
+    .navbar a { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#introducao">Introdução</a>
+    <a href="#problema">O Problema</a>
+    <a href="#impactos">Impactos</a>
+    <a href="#solucoes">Soluções</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-icon">🌊</div>
+    <h1>Lixo na Praia</h1>
+    <h2>Um portal de conscientização ambiental</h2>
+    <div class="hero-line"></div>
+    <p class="hero-subtitle">Educação &bull; Preservação &bull; Ação</p>
+  </header>
+
+  <section class="section" id="introducao">
+    <div class="container">
+      <h2 class="section-title">Ameaça Silenciosa</h2>
+      <p class="text-content">As praias são ecossistemas fundamentais para o equilíbrio ambiental, o turismo e a qualidade de vida das populações costeiras. São espaços de biodiversidade, lazer e sustento — mas que enfrentam uma ameaça crescente.</p>
+      
+      <div class="grid-2">
+        <div class="image-wrapper">
+          <img src="img-01-praia.jpg" alt="Visão geral de uma praia costeira">
+          <p class="image-caption">O ecossistema costeiro: um patrimônio natural em risco.</p>
+        </div>
+        <div>
+          <p class="text-content" style="text-align: left;">O descarte inadequado de resíduos tem causado impactos significativos nesses ambientes. Garrafas, sacolas, bitucas de cigarro e embalagens se acumulam nas areias e nas águas, degradando um ambiente que pertence a todos.</p>
+          <div class="highlight-box" style="margin: 2rem 0;">
+            <p>O chamado <strong>"lixo marinho"</strong> é definido como qualquer resíduo sólido de origem humana que chega ao ambiente costeiro e oceânico.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt-bg" id="problema">
+    <div class="container">
+      <h2 class="section-title">Dimensão do Problema</h2>
+      <p class="text-content">Os números revelam a gravidade da situação global. O volume de resíduos que chega aos oceanos a cada ano é alarmante — e a maior parte tem origem nas atividades humanas realizadas em terra firme.</p>
+
+      <div class="grid-3">
+        <div class="stat-card">
+          <span class="stat-icon">🏭</span>
+          <div class="stat-number">8 Milhões</div>
+          <div class="stat-text">de toneladas de plástico chegam aos oceanos anualmente.</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">♻️</span>
+          <div class="stat-number">85%</div>
+          <div class="stat-text">do lixo marinho encontrado hoje é composto por plástico.</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🏙️</span>
+          <div class="stat-number">80%</div>
+          <div class="stat-text">da poluição oceânica tem origem nas cidades e continentes.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="impactos">
+    <div class="container">
+      <h2 class="section-title">Impactos Ambientais e Humanos</h2>
+      <p class="text-content">O lixo despejado nas praias provoca danos profundos à natureza e ameaça diretamente a saúde humana e a economia local.</p>
+
+      <div class="grid-2">
+        <div>
+          <h3 style="color: var(--ocean-deep); margin-bottom: 1.5rem; font-family: var(--font-serif); font-size: 1.5rem; text-align: center;">Na Natureza 🐢</h3>
+          <div class="impact-item" style="margin-bottom: 1rem;">
+            <h4>Morte de Animais</h4>
+            <p style="color: var(--text-secondary);">Tartarugas e aves confundem plástico com alimento ou ficam presas em resíduos.</p>
+          </div>
+          <div class="impact-item">
+            <h4>Microplásticos</h4>
+            <p style="color: var(--text-secondary);">Partículas entram na cadeia alimentar afetando todo o ecossistema.</p>
+          </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div style="grid-column: 1 / -1;">
+            <h3 style="color: var(--ocean-deep); margin-bottom: 0.5rem; font-family: var(--font-serif); font-size: 1.5rem; text-align: center;">Na Sociedade 🧍‍♀️</h3>
+          </div>
+          <div class="risk-card">
+            <div class="risk-icon">💧</div>
+            <h4>Água</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Risco de contaminação.</p>
+          </div>
+          <div class="risk-card">
+            <div class="risk-icon">⚠️</div>
+            <h4>Acidentes</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Vidros e metais na areia.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt-bg" id="solucoes">
+    <div class="container">
+      <h2 class="section-title">Soluções e Atitudes Práticas</h2>
+      <p class="text-content">A boa notícia é que cada pessoa pode fazer a diferença. Mudar hábitos simples é o primeiro passo para a preservação.</p>
+
+      <div class="image-wrapper" style="max-width: 800px; margin: 0 auto 3rem;">
+        <img src="img-04-acao.jpg" alt="Pessoas recolhendo lixo na praia">
+        <p class="image-caption">Mutirões de limpeza e ações individuais fazem a diferença imediata.</p>
+      </div>
+
+      <div class="solutions-wrapper">
+        <div class="solutions-box">
+          <h3 class="solutions-label">🧑 Atitudes Individuais</h3>
+          <div class="solution-item">
+            <span class="solution-check individual">✓</span>
+            <span style="color: var(--text-secondary);">Leve sempre seu lixo embora</span>
+          </div>
+          <div class="solution-item">
+            <span class="solution-check individual">✓</span>
+            <span style="color: var(--text-secondary);">Evite plásticos descartáveis</span>
+          </div>
+          <div class="solution-item">
+            <span class="solution-check individual">✓</span>
+            <span style="color: var(--text-secondary);">Use recipientes reutilizáveis</span>
+          </div>
+        </div>
+
+        <div class="solutions-box">
+          <h3 class="solutions-label">🏛️ Ações Coletivas</h3>
+          <div class="solution-item">
+            <span class="solution-check collective">✓</span>
+            <span style="color: var(--text-secondary);">Apoie a educação ambiental</span>
+          </div>
+          <div class="solution-item">
+            <span class="solution-check collective">✓</span>
+            <span style="color: var(--text-secondary);">Incentive a reciclagem local</span>
+          </div>
+          <div class="solution-item">
+            <span class="solution-check collective">✓</span>
+            <span style="color: var(--text-secondary);">Participe de mutirões de limpeza</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="conclusion-section">
+    <div class="container">
+      <h2 class="section-title">Conclusão</h2>
+      <p>Pequenas ações individuais, quando multiplicadas por milhares de pessoas, geram enormes impactos positivos para a nossa costa.</p>
+      <div class="conclusion-highlight">"A mudança começa com cada um de nós."</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Portal de Conscientização: Lixo na Praia. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>

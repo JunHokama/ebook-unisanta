@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conscientização: Hidratação no Verão</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ── SUMMER & HYDRATION PALETTE ── */
+    --water-deep: #0277BD;
+    --water-mid: #039BE5;
+    --water-light: #29B6F6;
+    --sun-warm: #FFB300;
+    --sun-light: #FFF8E1;
+    --bg-pale: #FAFAFA;
+    --foam-white: #FFFFFF;
+    --alert-orange: #F57C00;
+    --health-green: #43A047;
+    --health-light: #E8F5E9;
+    --sky-bright: #4FC3F7;
+    --text-primary: #1C1C1C;
+    --text-secondary: #4A4A4A;
+    --text-muted: #7A7A7A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 18px;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--text-primary);
+    background: var(--bg-pale);
+    line-height: 1.8;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 15px rgba(2,119,189,0.08);
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1.2rem;
+    z-index: 1000;
+    flex-wrap: wrap;
+  }
+
+  .navbar a {
+    text-decoration: none;
+    color: var(--water-deep);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+
+  .navbar a:hover {
+    color: var(--alert-orange);
+  }
+
+  /* ── HERO SECTION ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(175deg, var(--water-mid) 0%, var(--water-light) 35%, var(--sky-bright) 55%, var(--sun-light) 85%, var(--foam-white) 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 2rem 2rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse 120% 40% at 50% 72%, rgba(255,202,40,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 20% at 30% 68%, rgba(255,255,255,0.2) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.1));
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--water-deep);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--alert-orange);
+    letter-spacing: 0.04em;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+  }
+
+  .hero-line {
+    width: 60px;
+    height: 3px;
+    background: var(--sun-warm);
+    margin-bottom: 2rem;
+    border-radius: 2px;
+  }
+
+  .hero-subtitle {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--water-deep);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* ── WEBSITE SECTIONS ── */
+  .section {
+    padding: 6rem 2rem;
+  }
+
+  .section.alt-bg {
+    background-color: var(--sun-light);
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--water-deep);
+    line-height: 1.3;
+    margin-bottom: 2rem;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--sun-warm);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+
+  .text-content {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+  }
+
+  /* ── GRID LAYOUTS ── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  /* ── IMAGES ── */
+  .image-wrapper img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(2,119,189,0.15);
+    border: 1px solid rgba(2,119,189,0.05);
+    display: block;
+  }
+
+  .image-caption {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+    font-style: italic;
+    text-align: center;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: linear-gradient(135deg, var(--health-light), rgba(135,191,220,0.1));
+    border-left: 4px solid var(--health-green);
+    padding: 2rem;
+    border-radius: 0 12px 12px 0;
+    margin: 3rem auto;
+    max-width: 800px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+
+  .highlight-box p {
+    color: var(--water-deep);
+    font-weight: 400;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .highlight-box .callout {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--water-mid);
+    margin-top: 1rem;
+    font-weight: bold;
+  }
+
+  /* ── STAT CARDS ── */
+  .stat-card {
+    background: var(--foam-white);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(2,119,189,0.06);
+    border: 1px solid rgba(2,119,189,0.05);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(2,119,189,0.1);
+  }
+
+  .stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 2rem;
+    color: var(--water-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-text {
+    font-size: 1rem;
+    color: var(--text-secondary);
+  }
+
+  /* ── LISTS ── */
+  .feature-list {
+    list-style: none;
+    margin-top: 1rem;
+  }
+  
+  .feature-list li {
+    padding: 0.8rem 1rem;
+    background: var(--foam-white);
+    margin-bottom: 0.8rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+  }
+
+  /* ── HEALTH RISKS ── */
+  .risk-card {
+    text-align: center;
+    padding: 2rem;
+    background: var(--foam-white);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(229,57,53,0.08);
+    border-bottom: 4px solid var(--alert-orange);
+  }
+
+  .risk-card .risk-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .risk-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--alert-orange);
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+  }
+
+  /* ── SOLUTIONS ── */
+  .solutions-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .solutions-box {
+    background: var(--foam-white);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(2,119,189,0.05);
+  }
+
+  .solutions-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--water-deep);
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .solution-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    background: var(--bg-pale);
+    border-radius: 8px;
+  }
+
+  .solution-check {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  .solution-check.individual { background: var(--health-light); color: var(--health-green); }
+  .solution-check.collective { background: #FFEBEE; color: #E53935; } /* Red for avoid */
+
+  /* ── CONCLUSION ── */
+  .conclusion-section {
+    background: linear-gradient(135deg, var(--sun-warm), var(--alert-orange));
+    color: var(--foam-white);
+    text-align: center;
+    padding: 6rem 2rem;
+  }
+
+  .conclusion-section .section-title {
+    color: var(--foam-white);
+  }
+
+  .conclusion-section .section-title::after {
+    background: var(--foam-white);
+  }
+
+  .conclusion-section p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+    color: rgba(255,255,255,0.95);
+  }
+
+  .conclusion-highlight {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.8rem;
+    color: var(--water-deep);
+    margin-top: 2rem;
+    font-weight: bold;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--water-deep);
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .navbar { gap: 1rem; padding: 1rem; }
+    .navbar a { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#introducao">Introdução</a>
+    <a href="#necessidade">A Necessidade</a>
+    <a href="#riscos">Riscos</a>
+    <a href="#dicas">Dicas Práticas</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-icon">☀️</div>
+    <h1>Hidratação no Verão</h1>
+    <h2>O cuidado essencial nos dias mais quentes</h2>
+    <div class="hero-line"></div>
+    <p class="hero-subtitle">Saúde &bull; Água &bull; Bem-estar</p>
+  </header>
+
+  <section class="section" id="introducao">
+    <div class="container">
+      <h2 class="section-title">A Importância da Água</h2>
+      <p class="text-content">Durante o verão, o aumento da temperatura intensifica a perda de líquidos pelo corpo, tornando a hidratação um fator absolutamente essencial para manter a saúde e a energia em dia.</p>
+      
+      <div class="grid-2">
+        <div class="image-wrapper">
+          <img src="img-01-verao.jpg" alt="Pessoa bebendo água em um dia ensolarado">
+          <p class="image-caption">Manter-se hidratado ajuda a enfrentar as altas temperaturas.</p>
+        </div>
+        <div>
+          <p class="text-content" style="text-align: left;">O corpo humano é composto por cerca de <strong>60% de água</strong>. Ela não está lá por acaso, sendo a grande responsável por:</p>
+          <ul class="feature-list">
+            <li>💧 Regular a temperatura corporal</li>
+            <li>🍎 Transportar nutrientes para as células</li>
+            <li>🧹 Eliminar toxinas do organismo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt-bg" id="necessidade">
+    <div class="container">
+      <h2 class="section-title">A Demanda do Verão</h2>
+      <p class="text-content">Por que sentimos mais sede e precisamos redobrar a atenção? Maior produção de suor, exposição direta ao sol e o aumento da atividade física ao ar livre elevam a perda de líquidos e sais minerais.</p>
+
+      <div class="grid-3">
+        <div class="stat-card">
+          <span class="stat-icon">💦</span>
+          <div class="stat-number">2 Litros</div>
+          <div class="stat-text">É a média diária recomendada, podendo variar conforme o peso e atividade.</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🏃</span>
+          <div class="stat-number">Suor</div>
+          <div class="stat-text">A transpiração é o "ar condicionado" natural, mas gasta as reservas de água.</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">⏰</span>
+          <div class="stat-number">Rotina</div>
+          <div class="stat-text">É fundamental beber água ao longo de todo o dia, mesmo antes de sentir sede.</div>
+        </div>
+      </div>
+      
+      <div class="highlight-box">
+        <p>A sede já é um sinal de que o seu corpo está sofrendo.</p>
+        <p class="callout">👉 Regra prática: beba pequenos goles de água ao longo do dia, constantemente, mesmo sem sentir sede.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="riscos">
+    <div class="container">
+      <h2 class="section-title">Riscos da Desidratação</h2>
+      <p class="text-content">Ignorar o consumo de água pode levar a quadros perigosos durante os dias de calor intenso.</p>
+
+      <div class="grid-3">
+        <div class="risk-card">
+          <div class="risk-icon">🥱</div>
+          <h4>Cansaço e Tontura</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">A falta de água reduz a energia e causa vertigens.</p>
+        </div>
+        <div class="risk-card">
+          <div class="risk-icon">🤕</div>
+          <h4>Dor de Cabeça e Pressão</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">O baixo volume de sangue leva a quedas de pressão e enxaquecas.</p>
+        </div>
+        <div class="risk-card">
+          <div class="risk-icon">⚠️</div>
+          <h4>Complicações Renais</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Em casos graves, os rins param de filtrar as toxinas corretamente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt-bg" id="dicas">
+    <div class="container">
+      <h2 class="section-title">Como se Hidratar Melhor</h2>
+      
+      <div class="image-wrapper" style="max-width: 800px; margin: 0 auto 3rem;">
+        <img src="img-02-frutas.jpg" alt="Frutas ricas em água como melancia, laranja e pepino">
+        <p class="image-caption">Alimentos ricos em água também são excelentes fontes de hidratação.</p>
+      </div>
+
+      <div class="solutions-wrapper">
+        <div class="solutions-box">
+          <h3 class="solutions-label">🍉 O Que Consumir</h3>
+          <div class="solution-item">
+            <span class="solution-check individual">✓</span>
+            <span style="color: var(--text-secondary);">Água mineral (principal fonte)</span>
+          </div>
+          <div class="solution-item">
+            <span class="solution-check individual">✓</span>
+            <span style="color: var(--text-secondary);">Frutas (melancia, laranja, pepino)</span>
+          </div>
+          <div class="solution-item">
+            <span class="solution-check individual">✓</span>
+            <span style="color: var(--text-secondary);">Água de coco e sucos naturais</span>
+          </div>
+        </div>
+
+        <div class="solutions-box">
+          <h3 class="solutions-label">🚫 O Que Evitar</h3>
+          <div class="solution-item">
+            <span class="solution-check collective">✕</span>
+            <span style="color: var(--text-secondary);">Excesso de bebidas alcoólicas</span>
+          </div>
+          <div class="solution-item">
+            <span class="solution-check collective">✕</span>
+            <span style="color: var(--text-secondary);">Bebidas industrializadas muito açucaradas</span>
+          </div>
+          <div class="solution-item">
+            <span class="solution-check collective">✕</span>
+            <span style="color: var(--text-secondary);">Excesso de cafeína (efeito diurético)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 4rem;">
+        <div>
+          <h3 style="color: var(--water-deep); margin-bottom: 1rem; font-family: var(--font-serif); font-size: 1.8rem;">Dicas de Ouro 🧠</h3>
+          <ul class="feature-list">
+            <li>💧 <strong>Ande acompanhado:</strong> Tenha sempre uma garrafa de água por perto.</li>
+            <li>🔔 <strong>Crie lembretes:</strong> Use aplicativos ou alarmes no celular.</li>
+            <li>👀 <strong>Observe a urina:</strong> Quanto mais clara, melhor hidratado você está.</li>
+          </ul>
+        </div>
+        <div class="image-wrapper">
+          <img src="img-03-garrafa.jpg" alt="Pessoa segurando uma garrafa de água reutilizável">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="conclusion-section">
+    <div class="container">
+      <h2 class="section-title">Conclusão</h2>
+      <p>A hidratação é um hábito simples, mas absolutamente essencial.</p>
+      <div class="conclusion-highlight">"No verão, beber água deixa de ser uma recomendação e passa a ser uma necessidade vital."</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Portal de Conscientização: Hidratação no Verão. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>

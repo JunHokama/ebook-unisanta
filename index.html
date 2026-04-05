@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Conscientização</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F7FAFC;
+            --text-dark: #2D3748;
+            --text-muted: #718096;
+            --card-bg: #FFFFFF;
+            
+            /* Theme Colors */
+            --ocean-blue: #005A8D;
+            --sun-yellow: #FFB300;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            text-align: center;
+            padding: 5rem 2rem 2rem;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        /* ── CARD STYLES ── */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-dark);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1);
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* ── THEME MODIFIERS ── */
+        .card-ocean::before { background-color: var(--ocean-blue); }
+        .card-ocean .btn {
+            background-color: rgba(0, 90, 141, 0.1);
+            color: var(--ocean-blue);
+        }
+        .card-ocean:hover .btn {
+            background-color: var(--ocean-blue);
+            color: #FFF;
+        }
+
+        .card-summer::before { background-color: var(--sun-yellow); }
+        .card-summer .btn {
+            background-color: rgba(255, 179, 0, 0.15);
+            color: #D48800;
+        }
+        .card-summer:hover .btn {
+            background-color: var(--sun-yellow);
+            color: #FFF;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Portal Educativo</h1>
+        <p>Selecione um dos temas abaixo para acessar o material completo de conscientização.</p>
+    </header>
+
+    <main>
+        <div class="grid-container">
+            
+            <a href="meio-ambiente/ebook.html" class="card card-ocean">
+                <div class="card-icon">🌊</div>
+                <h2>Lixo na Praia</h2>
+                <p>Entenda a dimensão da poluição costeira, seus impactos ambientais e como pequenas atitudes ajudam a salvar os oceanos.</p>
+                <span class="btn">Acessar Material</span>
+            </a>
+
+            <a href="hidratacao/ebook.html" class="card card-summer">
+                <div class="card-icon">☀️</div>
+                <h2>Hidratação no Verão</h2>
+                <p>Descubra por que a água é vital nos dias quentes, os perigos da desidratação e dicas práticas para se manter saudável.</p>
+                <span class="btn">Acessar Material</span>
+            </a>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Material de Conscientização Ambiental e Saúde.</p>
+    </footer>
+
+</body>
+</html>
